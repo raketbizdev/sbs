@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FlowSprint . Small Batch Delivery Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-light: #111827;
+      --accent: #3b82f6;
+      --accent-soft: #1d4ed8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), transparent);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.7);
+    }
+
+    .logo-text {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 0.25rem 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent), var(--accent-soft));
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+    }
+
+    /* Layout helpers */
+
+    section {
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), rgba(15, 23, 42, 1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 1);
+      color: var(--muted);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+
+    li {
+      font-size: 0.93rem;
+    }
+
+    li span.bullet {
+      display: inline-block;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-right: 0.55rem;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(to right, var(--accent), var(--accent-soft));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.6);
+      margin-top: 1.2rem;
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-left: 0.6rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+
+    /* Sections */
+
+    /* Hero */
+
+    #hero .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      background: rgba(37, 99, 235, 0.1);
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(37, 99, 235, 0.6);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-metrics div {
+      color: var(--muted);
+    }
+
+    .hero-metrics strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .hero-right {
+      border-radius: 1.3rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top, rgba(37, 99, 235, 0.15), #020617);
+      padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-right h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-flow {
+      margin-top: 1.1rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .hero-flow-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.6rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+    }
+
+    .hero-flow-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-flow-value {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+    }
+
+    /* Social proof */
+
+    .logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+
+    .logos span {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(55, 65, 81, 0.7);
+    }
+
+    .testimonial {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* How it works */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .step-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.86rem;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.2);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* FAQ */
+
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-a {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Use case list */
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .pill-list span {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: var(--muted);
+    }
+
+    /* Trust */
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .trust-box {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 1.8rem 0 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-main {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      section {
+        padding: 2.4rem 0 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Section -->
+  <header id="top">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="logo-mark">Fs</div>
+        <div class="logo-text">FlowSprint</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#use-case">Who it is for</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="nav-cta">Start small batch now</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="grid-2">
+        <div>
+          <div class="hero-highlight">
+            <span>Ship smaller. ship faster</span>
+          </div>
+          <h1>Turn giant releases into safe. daily small batches</h1>
+          <p class="muted">
+            FlowSprint helps engineering and QA teams move from painful big bang deployments
+            to simple. repeatable small batch delivery.
+          </p>
+          <div class="hero-metrics">
+            <div>
+              <strong>3× faster</strong>
+              release feedback
+            </div>
+            <div>
+              <strong>40% fewer</strong>
+              escaped defects
+            </div>
+            <div>
+              <strong>Under 15 min</strong>
+              from commit to deploy
+            </div>
+          </div>
+          <button class="cta-primary">
+            Schedule a small batch trial
+          </button>
+          <button class="cta-secondary">
+            Watch 3 minute demo
+          </button>
+          <p class="tagline">No big rewrite. start with a single small slice in your next sprint.</p>
+        </div>
+        <aside class="hero-right">
+          <span class="pill">Sample small batch dashboard</span>
+          <h3>From idea to production in tiny. safe steps</h3>
+          <div class="hero-flow">
+            <div class="hero-flow-step">
+              <span class="hero-flow-label">Batch size</span>
+              <span class="hero-flow-value">1 feature flag at a time</span>
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-label">Average lead time</span>
+              <span class="hero-flow-value">12 minutes</span>
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-label">Active WIP</span>
+              <span class="hero-flow-value">3 tickets max</span>
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-label">QA feedback loop</span>
+              <span class="hero-flow-value">Instant on each commit</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problem / Pain Section -->
+    <section id="problem">
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Problem</div>
+          <h2>Big releases create big risk. delay. and stress</h2>
+          <p class="muted">
+            When work ships in huge batches. everything feels urgent. late. and fragile.
+            Developers rush. QA drowns in regression. and nobody trusts the release.
+          </p>
+        </div>
+        <div class="card">
+          <ul>
+            <li><span class="bullet"></span>Weeks of work hiding in a single pull request</li>
+            <li><span class="bullet"></span>QA verifies everything at once. just before go live</li>
+            <li><span class="bullet"></span>Defects are hard to trace back to a single change</li>
+            <li><span class="bullet"></span>Rollbacks are all or nothing</li>
+            <li><span class="bullet"></span>Teams learn slowly because feedback comes too late</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Solution</div>
+          <h2>Small batch delivery that fits into your current stack</h2>
+          <p class="muted">
+            FlowSprint gives your team a simple way to slice work. limit WIP. and wire QA into every commit.
+            No new programming language. just smaller changes with faster feedback.
+          </p>
+        </div>
+        <div class="card">
+          <ul>
+            <li><span class="bullet"></span>Guide teams to slice features into tiny. releasable steps</li>
+            <li><span class="bullet"></span>Make one small change equal one small deploy</li>
+            <li><span class="bullet"></span>Connect automated checks and QA review to every push</li>
+            <li><span class="bullet"></span>Visualize batch size and WIP for every team</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+      <div class="kicker">Benefits</div>
+      <h2>What small batch teams see within a few sprints</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><span class="bullet"></span>Fewer late nights before release windows</li>
+            <li><span class="bullet"></span>QA works with devs daily. not just at the end</li>
+            <li><span class="bullet"></span>Product owners see value land every day</li>
+            <li><span class="bullet"></span>Incidents are smaller. simpler. and easier to fix</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><span class="bullet"></span>Cycle time drops as queues and handoffs shrink</li>
+            <li><span class="bullet"></span>Learning is continuous. not once per project</li>
+            <li><span class="bullet"></span>Engineers ship with more confidence and less fear</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section id="social-proof">
+      <div class="kicker">Social proof</div>
+      <h2>Trusted by teams moving away from big bang releases</h2>
+      <div class="logos">
+        <span>Fintech squads</span>
+        <span>Enterprise QA teams</span>
+        <span>SaaS product teams</span>
+        <span>Platform engineering groups</span>
+      </div>
+      <div class="testimonial">
+        “We moved from three giant releases per year to shipping changes every day.
+        Our QA team stopped being the blocker and started being a partner.”
+        <strong>Engineering manager . mid sized SaaS company</strong>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+      <div class="kicker">How it works</div>
+      <h2>Small steps. simple rules. big impact</h2>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <strong>Start with one team</strong>
+          <p class="muted">Pick a pilot squad. define what a small batch looks like. and agree on WIP limits.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <strong>Slice the work</strong>
+          <p class="muted">Break one upcoming feature into the smallest useful steps. each with a clear test.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <strong>Wire in QA</strong>
+          <p class="muted">QA pairs with devs on each slice. adding checks as close as possible to the commit.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <strong>Measure and expand</strong>
+          <p class="muted">Track cycle time. batch size. and issues. then roll the practice out to more teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Case / Who It’s For Section -->
+    <section id="use-case">
+      <div class="kicker">Who it is for</div>
+      <h2>Built for engineers and QA who are tired of big bang drama</h2>
+      <p class="muted">
+        FlowSprint works best for teams that already ship software and want to improve how changes flow
+        from keyboard to production.
+      </p>
+      <div class="pill-list">
+        <span>Backend and frontend engineers</span>
+        <span>QA and test engineers</span>
+        <span>SRE and platform teams</span>
+        <span>Tech leads and team leads</span>
+        <span>Product teams in fast moving domains</span>
+      </div>
+    </section>
+
+    <!-- Objection / FAQ Section -->
+    <section id="faq">
+      <div class="kicker">FAQ</div>
+      <h2>Answers to common objections about small batch delivery</h2>
+      <div class="faq-item">
+        <div class="faq-q">“We do not have time to slice work. we just need to ship.”</div>
+        <div class="faq-a">
+          Slicing saves time by reducing rework and late surprises.
+          You spend a little time planning. and you get faster feedback on every change.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">“Our system is too complex for small changes.”</div>
+        <div class="faq-a">
+          Complex systems benefit the most from small. reversible steps.
+          Feature flags and careful boundaries let you change behavior without big bangs.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">“QA will be overloaded if we ship more often.”</div>
+        <div class="faq-a">
+          Small batches mean less to verify at once.
+          QA focuses on a narrow slice. adds automation. and reduces the heavy regression marathons.
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="cta">
+      <div class="card">
+        <div class="kicker">Get started</div>
+        <h2>Run your first small batch experiment in the next sprint</h2>
+        <p class="muted">
+          Bring one team. one feature. and one week.
+          We will help you slice the work. set WIP limits. and measure the change.
+        </p>
+        <button class="cta-primary">
+          Book a 30 minute intro call
+        </button>
+        <button class="cta-secondary">
+          Download small batch playbook
+        </button>
+      </div>
+    </section>
+
+    <!-- Trust & Assurance Section -->
+    <section id="trust">
+      <div class="kicker">Trust and assurance</div>
+      <h2>You stay in control of risk. scope. and rollout</h2>
+      <div class="trust-grid">
+        <div class="trust-box">
+          <strong>Keep your tools</strong>
+          <p class="muted">We work with your existing Git. CI. and test tools. No forced platform migration.</p>
+        </div>
+        <div class="trust-box">
+          <strong>Start safe</strong>
+          <p class="muted">Begin with non critical flows and low risk changes. grow confidence before you expand.</p>
+        </div>
+        <div class="trust-box">
+          <strong>Transparent impact</strong>
+          <p class="muted">See batch size. WIP. and defect trends before and after the change so you can decide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer-main">
+        <div>© <span id="year"></span> FlowSprint. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#faq">FAQ</a>
+          <a href="#trust">Trust</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // simple script to keep year updated
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
